@@ -1,0 +1,9 @@
+<%= form_with url: job_path, method: :post, data: { turbo: false } do |form| %>
+
+  <%= form.text_area :text %>
+  <%= form.text_area :repeat_cycle %>
+  <%= form.text_area :status %>
+  <%= form.text_area :due %>
+  
+  <%= form.submit "Add" %>
+<% end %>

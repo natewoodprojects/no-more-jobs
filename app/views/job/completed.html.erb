@@ -1,0 +1,12 @@
+<h1>Completed Jobs</h1>
+<% @jobs.each do |job| %>
+  <div class="job-tile"> 
+    <h3><%= job.title %></h3>
+    <ul>
+      <li><%= job.notes %></li>
+      <li><%= job.repeat_cycle %></li>
+      <li><%= job.status %></li>
+      <li><%= job.due.to_s %></li>
+  </div>
+
+<% end %>

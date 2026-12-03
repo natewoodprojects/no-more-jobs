@@ -8,6 +8,11 @@ class JobController < ApplicationController
     end
 
     def new
+
+    end
+
+    def create
+
     end
 
     def complete_job
