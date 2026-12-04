@@ -2,6 +2,8 @@
   border-color: black;
   border-width: 2px;
   border-style: solid;
-  margin-bottom: 5px;
+  margin-bottom: 9px;
   padding-left: 10px;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgb(56, 156, 97);
 }
