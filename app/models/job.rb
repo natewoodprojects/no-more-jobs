@@ -16,10 +16,18 @@ class Job < ApplicationRecord
 
   end
 
+  def due_display
+    if self.due 
+      self.due.strftime("%A, %B %-d, %Y")
+    else
+      "never"
+    end
+  end
+
   def mark_completed
     self.update!(status: 2)
 
-    unless self.repeat_cycle == :never
+    unless self.repeat_cycle == "never"
       Job.create!(title: self.title, notes: self.notes, status: 0, repeat_cycle: self.repeat_cycle, due: next_due)
     end
   end

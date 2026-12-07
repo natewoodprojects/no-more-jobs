@@ -5,15 +5,20 @@ class JobController < ApplicationController
 
     def completed
         @completed = Job.where(status: "completed")
+
+        redirect_to root_path
     end
 
     def new
 
     end
 
+    def edit
+    
+    end
+
     def create
         p = params
-        puts "FUCK YES IT HIT"
 
         Job.create!(title: p[:title], notes: p[:notes], repeat_cycle: p[:repeat_cycle].to_i, status: p[:status].to_i, due: Date.today + 1)
 
@@ -22,5 +27,14 @@ class JobController < ApplicationController
 
     def complete_job
         Job.find(params[:id]).mark_completed
+
+        redirect_to root_path
+    end
+
+    def delete
+        puts "FUCK"
+        Job.find(params[:id]).destroy
+
+        redirect_to root_path
     end
 end

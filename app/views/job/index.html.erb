@@ -1,15 +1,26 @@
+
 <h1>No More Jobs</h1>
+<%= button_to "New",
+  "/job/new",
+  method: :get %>
+<br>
 <% @jobs.each do |job| %>
   <div class="job-tile"> 
     <h3><%= job.title %></h3>
     <ul>
-      <li><%= job.notes %></li>
-      <li><%= job.repeat_cycle %></li>
-      <li><%= job.status %></li>
-      <li><%= job.due.to_s %></li>
+      <li>Notes: <%= job.notes %></li>
+      <li>Repeat Cycle: <%= job.repeat_cycle.capitalize %></li>
+      <li>Status: <%= job.status.capitalize %></li>
+      <li>Due Date: <%= job.due_display %></li>
+      <%= button_to "Edit",
+        "/job/#{job.id}",
+        method: :edit %>
       <%= button_to "Completed",
         "/mark-complete/#{job.id}",
         method: :post %>
+      <%= button_to "Delete",
+        "/job/#{job.id}",
+        method: :delete %>
   </div>
 
 <% end %>

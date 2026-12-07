@@ -7,11 +7,20 @@
   <h4>Notes</h4>
   <%= form.text_area :notes %>
   <h4>Repeat Cycle</h4>
-  <%= form.text_area :repeat_cycle %>
-  <h4>Status</h4>
-  <%= form.text_area :status %>
+  <input type="radio" id="repeat_cycle1" name="repeat_cycle" value="0">
+  <label for="repeat_cycle">Never</label><br>
+  <input type="radio" id="repeat_cycle2" name="repeat_cycle" value="1">
+  <label for="repeat_cycle">Daily</label><br>
+  <input type="radio" id="repeat_cycle3" name="repeat_cycle" value="2">
+  <label for="repeat_cycle">Weekly</label><br>
+  <input type="radio" id="repeat_cycle4" name="repeat_cycle" value="3">
+  <label for="repeat_cycle">Monthly</label>
   <h4>Due</h4>
-  <%= form.text_area :due %>
+  <%= form.date_select :due %>
+  <br>
+  <br>
+  <br>
+
   
   <%= form.submit "Add" %>
 <% end %>

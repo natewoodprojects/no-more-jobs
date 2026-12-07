@@ -12,7 +12,10 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   root "job#index"
 
-  get "/new", to: "job#new"
+  get "/job/new", to: "job#new"
   post "/job", to: "job#create"
+  get "/job/:id", to: "job#edit"
+  post "/job/:id", to: "job#update"
+  delete "/job/:id", to: "job#delete"
   post "/mark-complete/:id", to: "job#complete_job"
 end
