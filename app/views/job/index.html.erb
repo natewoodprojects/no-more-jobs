@@ -1,7 +1,7 @@
 
 <h1>No More Jobs</h1>
 <%= button_to "New",
-  "/job/new",
+  "/jobs/new",
   method: :get %>
 <br>
 <% @jobs.each do |job| %>
@@ -13,13 +13,13 @@
       <li>Status: <%= job.status.capitalize %></li>
       <li>Due Date: <%= job.due_display %></li>
       <%= button_to "Edit",
-        "/job/#{job.id}",
-        method: :edit %>
+        edit_job_path(job),
+        method: :get %>
       <%= button_to "Completed",
         "/mark-complete/#{job.id}",
         method: :post %>
       <%= button_to "Delete",
-        "/job/#{job.id}",
+        "/jobs/#{job.id}",
         method: :delete %>
   </div>
 

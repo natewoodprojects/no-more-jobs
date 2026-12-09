@@ -10,11 +10,11 @@ class JobController < ApplicationController
     end
 
     def new
-
+        @job = Job.new
     end
 
     def edit
-    
+        @job = Job.find(params[:id])
     end
 
     def create
@@ -31,7 +31,7 @@ class JobController < ApplicationController
         redirect_to root_path
     end
 
-    def delete
+    def destroy
         puts "FUCK"
         Job.find(params[:id]).destroy
 
