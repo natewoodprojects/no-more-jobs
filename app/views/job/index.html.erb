@@ -12,9 +12,8 @@
       <li>Repeat Cycle: <%= job.repeat_cycle.capitalize %></li>
       <li>Status: <%= job.status.capitalize %></li>
       <li>Due Date: <%= job.due_display %></li>
-      <%= button_to "Edit",
-        edit_job_path(job),
-        method: :get %>
+      <%= link_to "Edit", edit_job_path(job) %>
+
       <%= button_to "Completed",
         "/mark-complete/#{job.id}",
         method: :post %>

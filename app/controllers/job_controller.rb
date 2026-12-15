@@ -1,16 +1,14 @@
 class JobController < ApplicationController
     def index
-        @jobs = Job.all.reverse
+        @jobs = Job.where.not(status: "completed")
     end
 
     def completed
-        @completed = Job.where(status: "completed")
-
-        redirect_to root_path
+        @completed_jobs = Job.where(status: "completed")
     end
 
     def new
-        @job = Job.new
+        @job = Job.new(repeat_cycle: :never)
     end
 
     def edit
@@ -18,9 +16,13 @@ class JobController < ApplicationController
     end
 
     def create
-        p = params
+        Job.create!(job_params.merge(status: :pending))
 
-        Job.create!(title: p[:title], notes: p[:notes], repeat_cycle: p[:repeat_cycle].to_i, status: p[:status].to_i, due: Date.today + 1)
+        redirect_to root_path
+    end
+
+    def update
+        Job.find(params[:id]).update!(job_params)
 
         redirect_to root_path
     end
@@ -36,5 +38,11 @@ class JobController < ApplicationController
         Job.find(params[:id]).destroy
 
         redirect_to root_path
+    end
+
+    private
+
+    def job_params
+        params.require(:job).permit(:title, :notes, :repeat_cycle, :due)
     end
 end
