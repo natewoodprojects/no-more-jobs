@@ -1,20 +1,21 @@
 
-
-<%= form_with model: @job, data: { turbo: false }  do |form| %>
-  <h4>Title</h4>
-  <%= form.text_area :title %>
-  <h4>Notes</h4>
-  <%= form.text_area :notes %>
-  <h4>Repeat Cycle</h4>
-  <% Job.repeat_cycles.each_key do |cycle| %>
-    <%= form.radio_button :repeat_cycle, cycle %>
-    <%= form.label :repeat_cycle, cycle.capitalize, value: cycle %><br>
+<div class="form">
+  <%= form_with model: @job, data: { turbo: false }  do |form| %>
+    <h4>Title</h4>
+    <%= form.text_area :title %>
+    <h4>Notes</h4>
+    <%= form.text_area :notes, style: "background-color: red; font-family: 'Times New Roman'" %>
+    <h4>Repeat Cycle</h4>
+    <% Job.repeat_cycles.each_key do |cycle| %>
+      <%= form.radio_button :repeat_cycle, cycle %>
+      <%= form.label :repeat_cycle, cycle.capitalize, value: cycle %><br>
+    <% end %>
+    <h4>Due</h4>
+    <%= form.date_select :due %>
+    <br>
+    <br>
+    <br>
+    
+    <%= form.submit %>
   <% end %>
-  <h4>Due</h4>
-  <%= form.date_select :due %>
-  <br>
-  <br>
-  <br>
-  
-  <%= form.submit %>
-<% end %>
+</div>

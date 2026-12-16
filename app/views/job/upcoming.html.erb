@@ -1,0 +1,25 @@
+
+<h1>Upcoming Jobs</h1>
+<%= button_to "New",
+  "/jobs/new",
+  method: :get %>
+<br>
+<% @upcoming_jobs.each do |job| %>
+  <div class="job-tile"> 
+    <h3><%= job.title %></h3>
+    <ul>
+      <li>Notes: <%= job.notes %></li>
+      <li>Repeat Cycle: <%= job.repeat_cycle.capitalize %></li>
+      <li>Status: <%= job.status.capitalize %></li>
+      <li>Due Date: <%= job.due_display %></li>
+      <%= link_to "Edit", edit_job_path(job) %>
+
+      <%= button_to "Completed",
+        "/mark-complete/#{job.id}",
+        method: :post %>
+      <%= button_to "Delete",
+        "/jobs/#{job.id}",
+        method: :delete %>
+  </div>
+
+<% end %>

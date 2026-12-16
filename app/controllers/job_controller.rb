@@ -1,10 +1,14 @@
 class JobController < ApplicationController
     def index
-        @jobs = Job.where.not(status: "completed")
+        @jobs = Job.where.not(status: "completed").where(due: Date.current)
     end
 
     def completed
-        @completed_jobs = Job.where(status: "completed")
+        @completed_jobs = Job.where(status: "completed").reverse
+    end
+
+    def upcoming
+        @upcoming_jobs = Job.where(due: Date.tomorrow..).where.not(status: "completed")
     end
 
     def new

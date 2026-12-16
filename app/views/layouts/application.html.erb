@@ -23,20 +23,25 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    
-      <%= button_to "Completed Jobs",
-        "/jobs/completed",
-        method: :get %>
-      <%= button_to "Current Jobs",
-        "/",
-        method: :get %>
-      <%= button_to "Upcoming Jobs",
-        "/",
-        method: :get %>
+  <body class="body">
+    <div class="heading">
       <%= button_to "New Job",
         "/jobs/new",
-        method: :get %>
+        method: :get,
+        class: "typical-button" %>
+      <%= button_to "Upcoming Jobs",
+        "/jobs/upcoming",
+        method: :get,
+        class: "typical-button" %>
+      <%= button_to "Current Jobs",
+        "/",
+        method: :get,
+        class: "typical-button" %>
+      <%= button_to "Completed Jobs",
+        "/jobs/completed",
+        method: :get,
+        class: "typical-button" %>
+    </div>
     <%= yield %>
   </body>
 </html>

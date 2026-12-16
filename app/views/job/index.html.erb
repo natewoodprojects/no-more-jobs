@@ -1,25 +1,34 @@
 
-<h1>No More Jobs</h1>
+<h1>Current Jobs</h1>
 <%= button_to "New",
   "/jobs/new",
-  method: :get %>
+  method: :get,
+  class:"typical-button" %>
 <br>
 <% @jobs.each do |job| %>
   <div class="job-tile"> 
     <h3><%= job.title %></h3>
-    <ul>
-      <li>Notes: <%= job.notes %></li>
-      <li>Repeat Cycle: <%= job.repeat_cycle.capitalize %></li>
-      <li>Status: <%= job.status.capitalize %></li>
-      <li>Due Date: <%= job.due_display %></li>
-      <%= link_to "Edit", edit_job_path(job) %>
+    <div style="display: flex; font-size: 20px;">
+      <div style="background-color: green; width: 45%; padding: 20px;"> 
+        <div>Due Date: <%= job.due_display %></div>
+        <div>Repeat Cycle: <%= job.repeat_cycle.capitalize %></div>
+        <%= link_to "Edit", 
+          edit_job_path(job), 
+          class:"typical-button" %>
 
-      <%= button_to "Completed",
-        "/mark-complete/#{job.id}",
-        method: :post %>
-      <%= button_to "Delete",
-        "/jobs/#{job.id}",
-        method: :delete %>
+        <%= button_to "Completed",
+          "/mark-complete/#{job.id}",
+          method: :post,
+          class:"typical-button"  %>
+        <%= button_to "Delete",
+          "/jobs/#{job.id}",
+          method: :delete,
+          class:"typical-button"  %>
+      </div>
+      <div style="background-color: blue; width: 45%; padding: 15px;">
+        Notes: <%= job.notes %>
+      </div>
+    </div>
   </div>
 
 <% end %>

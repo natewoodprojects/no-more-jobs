@@ -1,3 +1,7 @@
+.body {
+  font-family: Garamond;
+}
+
 .job-tile {
   border-color: black;
   border-width: 2px;
@@ -6,4 +10,14 @@
   padding-left: 10px;
   border-radius: 15px;
   box-shadow: 0 0 10px rgb(56, 156, 97);
+}
+
+.typical-button {
+  border-radius: 10px;
+  font-family: Garamond;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-evenly;
 }

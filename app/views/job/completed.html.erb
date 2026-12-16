@@ -3,10 +3,11 @@
   <div class="job-tile"> 
     <h3><%= job.title %></h3>
     <ul>
-      <li><%= job.notes %></li>
-      <li><%= job.repeat_cycle %></li>
-      <li><%= job.status %></li>
-      <li><%= job.due.to_s %></li>
+      <li>Notes: <%= job.notes %></li>
+      <li>Repeat Cycle: <%= job.repeat_cycle.capitalize %></li>
+      <li>Status: <%= job.status.capitalize %></li>
+      <li>Originally Due: <%= job.due_display %></li>
+      <li>Last Updated: <%= job.updated_at.to_s %></li>
   </div>
 
 <% end %>
